@@ -2,7 +2,7 @@
 
 A mobile-first web app for checking what US store prices cost in South African rand, using a live USD→ZAR exchange rate. It installs to your phone's home screen and works offline.
 
-Live at **https://pricechecker.frederikbosman.co.za** (once DNS and GitHub Pages are set up, see below).
+Once deployed, it is live at `https://<username>.github.io/<repo>/`.
 
 - Six conversions: `$ → R`, `$/lb → R/kg`, `$/oz → R/100g`, `$/gal → R/L`, `$/fl oz → R/100ml`, `R → $`
 - US sales tax chips, a pack-size helper ("$4.99 for 12 oz"), and recent conversions
@@ -11,38 +11,27 @@ Live at **https://pricechecker.frederikbosman.co.za** (once DNS and GitHub Pages
 
 Built with React, TypeScript, Vite, TanStack Query and vite-plugin-pwa. It is a static site with no backend, accounts, analytics or cookies.
 
-## Setup (GitHub Pages + custom domain)
+## Setup (GitHub Pages)
 
-1. Create a GitHub repo (for example `rand-price-checker`) and push this project to `main`:
-   ```sh
-   git add -A
-   git commit -m "Rand Price Checker"
-   gh repo create rand-price-checker --public --source . --push
-   # or: git remote add origin git@github.com:<username>/rand-price-checker.git && git push -u origin main
-   ```
+1. Push this project to `main` on GitHub.
 2. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Add a DNS record at your DNS provider for `frederikbosman.co.za`:
-
-   | Type  | Name           | Value                  |
-   | ----- | -------------- | ---------------------- |
-   | CNAME | `pricechecker` | `<username>.github.io` |
-
-4. In **Settings → Pages → Custom domain**, enter `pricechecker.frederikbosman.co.za` and save. When the certificate is issued (this can take a while), tick **Enforce HTTPS**. The service worker and installability need HTTPS.
-5. Push, or run the workflow by hand from the **Actions** tab. When it finishes, open https://pricechecker.frederikbosman.co.za.
-6. Install it on your phone:
+3. Wait for the **Deploy to GitHub Pages** workflow to finish (or run it by hand from the **Actions** tab). The site is then at `https://<username>.github.io/<repo>/`.
+4. Install it on your phone:
    - **iOS (Safari):** Share → **Add to Home Screen**
    - **Android (Chrome):** ⋮ → **Install app**
 
 Open the app once while online. After that it opens and converts in airplane mode, using the last saved rate (marked "offline").
 
-### Custom domain vs `github.io/<repo>/`
+The workflow builds with `VITE_BASE: /${{ github.event.repository.name }}/`, so the base path always matches the repo name, even if you rename the repo.
 
-The app is served from the root of the custom domain, so:
+### Using a custom domain later
 
-- `public/CNAME` contains `pricechecker.frederikbosman.co.za`
-- the workflow builds with `VITE_BASE: /`
+1. Add a `public/CNAME` file containing the domain, e.g. `pricechecker.frederikbosman.co.za`.
+2. Set `VITE_BASE: /` in `.github/workflows/deploy.yml`.
+3. Add a DNS record: CNAME `pricechecker` → `<username>.github.io`. On Cloudflare, set it to **DNS only** (grey cloud), so GitHub can issue the HTTPS certificate.
+4. In **Settings → Pages → Custom domain**, enter the domain, then tick **Enforce HTTPS** once the certificate is ready. The service worker and installing to the home screen need HTTPS.
 
-To serve from `https://<username>.github.io/<repo>/` instead, delete `public/CNAME` and set `VITE_BASE: /${{ github.event.repository.name }}/` in `.github/workflows/deploy.yml`.
+Installed copies of the app are tied to the old URL, so reinstall it from the new domain after switching.
 
 ## Local development
 

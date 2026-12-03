@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// Base path. The site is served from the root of a custom domain
-// (pricechecker.frederikbosman.co.za), so the default is '/'.
-// For https://<user>.github.io/<repo>/ build with VITE_BASE=/<repo>/.
+// Base path. The deploy workflow sets VITE_BASE=/<repo>/ for GitHub Pages
+// (https://<user>.github.io/<repo>/). Locally it defaults to '/', which is also
+// what a custom domain needs.
 const base = process.env.VITE_BASE ?? '/';
 
 const THEME_COLOR = '#111111';

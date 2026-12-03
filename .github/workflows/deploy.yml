@@ -39,9 +39,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Served from the root of the custom domain in public/CNAME.
-          # Without a custom domain, use: /${{ github.event.repository.name }}/
-          VITE_BASE: /
+          # GitHub Pages serves the site at https://<user>.github.io/<repo>/.
+          # For a custom domain, set VITE_BASE: / and add public/CNAME.
+          VITE_BASE: /${{ github.event.repository.name }}/
 
       - uses: actions/configure-pages@v6
 
